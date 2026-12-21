@@ -64,7 +64,23 @@ body.mode-gray .tab-btn.active, body.mode-red .tab-btn.active { box-shadow: none
 .car-hours .big { font-family: 'Chakra Petch', sans-serif; font-weight: 700; font-size: 1.6rem; line-height: 1; }
 .car-hours .unit { font-family: 'Chakra Petch', sans-serif; font-weight: 700; font-size: .8rem; letter-spacing: 1px; }
 .car-hours.empty { background: var(--bg-dark); color: var(--text-dim); }
-.car-cta { align-self: flex-start; font-family: 'Chakra Petch', sans-serif; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; cursor: pointer; background: var(--bg-dark); color: var(--neon-green); border: none; padding: 12px 22px; clip-path: polygon(0 0,100% 0,100% 70%,92% 100%,0 100%); transition: all .2s; }
+
+/* Botón Ver Tráiler con margen para no ser tapado */
+.car-cta { 
+    align-self: flex-start; 
+    font-family: 'Chakra Petch', sans-serif; 
+    font-weight: 700; 
+    letter-spacing: 2px; 
+    text-transform: uppercase; 
+    cursor: pointer; 
+    background: var(--bg-dark); 
+    color: var(--neon-green); 
+    border: none; 
+    padding: 12px 22px; 
+    clip-path: polygon(0 0,100% 0,100% 70%,92% 100%,0 100%); 
+    transition: all .2s; 
+    margin-bottom: 50px; /* Sube el botón para que no lo tape la píldora */
+}
 .car-cta:hover { background: var(--text-main); color: var(--bg-dark); transform: translateX(4px); }
 
 .car-bg { position: relative; margin-left: -80px; z-index: 2; clip-path: polygon(12% 0, 100% 0, 100% 100%, 0 100%); }
@@ -72,11 +88,46 @@ body.mode-gray .tab-btn.active, body.mode-red .tab-btn.active { box-shadow: none
 .car-bg::after { content: ''; position: absolute; inset: 0; background: repeating-linear-gradient(45deg, rgba(0,0,0,0.18) 0 2px, transparent 2px 14px); mix-blend-mode: multiply; }
 
 .car-empty { padding: 80px 30px; text-align: center; color: var(--text-dim); font-family: 'Chakra Petch', sans-serif; letter-spacing: 2px; }
-.carousel-nav { position: absolute; bottom: 18px; left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 8px; z-index: 6; background: var(--bg-dark); padding: 6px 12px; border-radius: 30px; border: 2px solid var(--neon-green); }
-.car-arrow { background: none; border: none; color: var(--neon-green); font-size: 1.1rem; cursor: pointer; padding: 4px 10px; transition: transform .15s; }
+
+/* Píldora de navegación con pointer-events: none para no bloquear clicks */
+.carousel-nav { 
+    position: absolute; 
+    bottom: 18px; 
+    left: 50%; 
+    transform: translateX(-50%); 
+    display: flex; 
+    align-items: center; 
+    gap: 8px; 
+    z-index: 6; 
+    background: var(--bg-dark); 
+    padding: 6px 12px; 
+    border-radius: 30px; 
+    border: 2px solid var(--neon-green);
+    pointer-events: none; /* El fondo de la píldora es transparente a los clicks */
+}
+.car-arrow { 
+    background: none; 
+    border: none; 
+    color: var(--neon-green); 
+    font-size: 1.1rem; 
+    cursor: pointer; 
+    padding: 4px 10px; 
+    transition: transform .15s;
+    pointer-events: auto; /* Las flechas sí reciben clicks */
+}
 .car-arrow:hover { transform: scale(1.25); }
 .car-thumbs { display: flex; gap: 6px; }
-.car-thumb { width: 42px; height: 42px; object-fit: cover; border: 2px solid transparent; border-radius: 9px; cursor: pointer; filter: grayscale(60%); transition: all .2s; }
+.car-thumb { 
+    width: 42px; 
+    height: 42px; 
+    object-fit: cover; 
+    border: 2px solid transparent; 
+    border-radius: 9px; 
+    cursor: pointer; 
+    filter: grayscale(60%); 
+    transition: all .2s;
+    pointer-events: auto; /* Las miniaturas sí reciben clicks */
+}
 .car-thumb.active { border-color: var(--neon-green); filter: none; box-shadow: 0 0 10px rgba(57,255,20,.5); }
 
 /* Modales */
