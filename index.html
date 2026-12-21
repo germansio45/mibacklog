@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SYSTEM // BACKLOG</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;600;700&family=Rajdhani:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="scanlines"></div>
+
+    <header class="zzz-header">
+        <div class="header-decoration"></div>
+        <h1><span class="accent-text">SYSTEM</span> // BACKLOG</h1>
+        <div class="tabs">
+            <button class="tab-btn active" data-tab="libreria">[ LIBRERÍA ]</button>
+            <button class="tab-btn" data-tab="backlog">[ BACKLOG OPTIMIZADO ]</button>
+        </div>
+        <div class="header-actions">
+            <button class="btn-theme" id="btnTheme">◐ MODO</button>
+            <button class="btn-backup" id="btnExport">↓ EXPORTAR</button>
+            <button class="btn-backup" id="btnImport">↑ IMPORTAR</button>
+            <input type="file" id="fileImport" accept=".json" style="display:none;">
+            <button class="btn-add" id="btnAddGame">+ INSERTAR JUEGO</button>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero-carousel" id="heroCarousel">
+            <div class="car-side-tab" id="carSideTab">01</div>
+            <div class="carousel-stage" id="carouselStage"></div>
+            <div class="carousel-nav">
+                <button class="car-arrow" id="carPrev">◄</button>
+                <div class="car-thumbs" id="carThumbs"></div>
+                <button class="car-arrow" id="carNext">►</button>
+            </div>
+        </section>
+
+        <div class="modal" id="modalAdd">
+            <div class="modal-content zzz-panel">
+                <span class="close">&times;</span>
+                <h2 class="panel-title">>> NUEVA ENTRADA</h2>
+                <form id="formAddGame">
+                    <div class="form-group autocomplete-container">
+                        <label>NOMBRE DEL JUEGO:</label>
+                        <input type="text" id="gameName" required placeholder="Escribe el nombre completo y busca..." autocomplete="off">
+                        <span class="hint">Opcional: toca una sugerencia o escribe el nombre y pulsa buscar.</span>
+                        <ul id="autocompleteList" class="autocomplete-list"></ul>
+                    </div>
+                    <div class="form-group">
+                        <label>PLATAFORMA:</label>
+                        <select id="gamePlatform" required>
+                            <option value="">SELECCIONAR...</option>
+                            <option value="PC">PC</option>
+                            <option value="PlayStation 5">PlayStation 5</option>
+                            <option value="PlayStation 4">PlayStation 4</option>
+                            <option value="Xbox Series X">Xbox Series X</option>
+                            <option value="Xbox One">Xbox One</option>
+                            <option value="Nintendo Switch">Nintendo Switch</option>
+                            <option value="Nintendo Switch 2">Nintendo Switch 2</option>
+                            <option value="Steam Deck">Steam Deck</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>ESTADO:</label>
+                        <select id="gameStatus" required>
+                            <option value="pendiente">PENDIENTE</option>
+                            <option value="jugando">JUGANDO</option>
+                            <option value="pausado">PAUSADO</option>
+                            <option value="completado">COMPLETADO</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn-submit" id="btnSearch">BUSCAR JUEGO</button>
+                </form>
+                <div id="searchResult" class="search-result"></div>
+            </div>
+        </div>
+
+        <div class="modal" id="modalDetails">
+            <div class="modal-content zzz-panel">
+                <span class="close">&times;</span>
+                <div id="gameDetails"></div>
+            </div>
+        </div>
+
+        <div id="gamesGrid" class="games-grid"></div>
+    </main>
+
+    <script src="config.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
